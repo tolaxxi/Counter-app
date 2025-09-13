@@ -1,6 +1,32 @@
+import { useState } from 'react';
+import '../style.css';
+
 const Counter = () => {
+  const [count, setCount] = useState(0);
+
+  function increment() {
+    setCount((c) => c + 1);
+  }
+
+  function decrement() {
+    setCount((c) => c - 1);
+  }
+
   return (
-    <div></div>
-  )
-}
-export default Counter
+    <section className="container">
+      <div>
+        <h2 className="count">{count}</h2>
+      </div>
+
+      <div className="btn-container">
+        <button onClick={increment} className="btn">
+          +
+        </button>
+        <button onClick={decrement} className="btn">
+          -
+        </button>
+      </div>
+    </section>
+  );
+};
+export default Counter;
