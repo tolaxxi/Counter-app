@@ -9,7 +9,9 @@ const Counter = () => {
   }
 
   function decrement() {
-    setCount((c) => c - 1);
+    setCount((c) => {
+      return c > 0 ? c - 1 : c;
+    });
   }
 
   return (
